@@ -31,3 +31,19 @@ and `CMAKE_PREFIX_PATH` and link to `GDAL::GDAL` from `find_package(GDAL CONFIG 
 `share/proj` (including `proj.db`) and `share/gdal` available in the
 WebAssembly filesystem. KtirioGui embeds both automatically when they are
 under the selected GDAL installation prefix.
+
+## Assimp
+
+With Emscripten 5.0.5, CMake, Ninja and curl available, run:
+
+```sh
+source /opt/emsdk/emsdk_env.sh
+bash assimp.sh "$PWD/install_wasm32" "$PWD/work/assimp" 0
+```
+
+The script takes the same arguments as `gdal.sh`, including `1` for wasm64.
+It builds static Assimp 6.0.6 with importers enabled, exporters disabled
+and a bundled zlib with prefixed symbols. The CMake package exports
+`assimp::assimp`. To use it in KtirioGui, pass
+`-DFEELPP_USE_SYSTEM_ASSIMP=ON` and set `assimp_DIR` to
+`lib/cmake/assimp-6.0` under the Assimp installation prefix.
